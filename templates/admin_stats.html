@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-center text-primary mb-4">Complaint Statistics</h3>
+
+<div class="row text-center mb-4">
+  <div class="col-md-3"><div class="card p-3 bg-info text-white">Total: {{ total }}</div></div>
+  <div class="col-md-3"><div class="card p-3 bg-warning text-dark">Pending: {{ pending }}</div></div>
+  <div class="col-md-3"><div class="card p-3 bg-primary text-white">In-progress: {{ progress }}</div></div>
+  <div class="col-md-3"><div class="card p-3 bg-success text-white">Solved: {{ solved }}</div></div>
+</div>
+
+<h5>Category-wise Count</h5>
+<ul class="list-group">
+  {% for d in data %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ d['_id'] }} <span class="badge bg-secondary">{{ d['count'] }}</span>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

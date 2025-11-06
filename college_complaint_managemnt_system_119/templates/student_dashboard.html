@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-center text-primary mb-4">Welcome, {{ session['email'] }}</h3>
+
+<!-- Add Complaint -->
+<div class="card shadow mb-4 p-4">
+  <h5>Add New Complaint</h5>
+  <form method="POST" action="/add_complaint">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <input type="text" name="title" class="form-control" placeholder="Complaint Title" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <select name="category" class="form-select" required>
+          <option value="">Select Category</option>
+          <option>Hostel</option>
+          <option>Library</option>
+          <option>Transport</option>
+          <option>Academics</option>
+        </select>
+      </div>
+    </div>
+    <div class="mb-3">
+      <textarea name="desc" class="form-control" rows="3" placeholder="Description"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Submit Complaint</button>
+  </form>
+</div>
+
+<!-- Complaints List -->
+<h5 class="mb-3">Your Complaints</h5>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for c in complaints %}
+  <div class="col">
+    <div class="card h-100 border-{{ 'success' if c['status']=='Solved' else 'warning' }} shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">{{ c['title'] }}</h6>
+        <p class="card-text small">{{ c['desc'] }}</p>
+        <span class="badge bg-{{ 'success' if c['status']=='Solved' else 'warning' }}">
+          {{ c['status'] }}
+        </span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

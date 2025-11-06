@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-center text-primary mb-4">Welcome, {{ session['email'] }}</h3>
+
+<!-- Add Complaint -->
+<div class="card shadow mb-4 p-4">
+  <h5>Add New Complaint</h5>
+  <form method="POST" action="/add_complaint" enctype="multipart/form-data">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <input type="text" name="title" class="form-control" placeholder="Complaint Title" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <select name="category" class="form-select" required>
+          <option value="">Select Category</option>
+          <option>Hostel</option>
+          <option>Library</option>
+          <option>Transport</option>
+          <option>Academics</option>
+        </select>
+      </div>
+    </div>
+    <textarea name="desc" class="form-control mb-3" rows="3" placeholder="Description"></textarea>
+    <input type="file" name="file" class="form-control mb-3">
+    <button type="submit" class="btn btn-success">Submit Complaint</button>
+  </form>
+</div>
+
+<!-- Complaints List -->
+<h5 class="mb-3">Your Complaints <span class="badge bg-secondary">{{ complaints|length }}</span></h5>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for c in complaints %}
+  <div class="col">
+    <div class="card h-100 border-{{ 'success' if c['status']=='Solved' else 'warning' }} shadow-sm p-3">
+      <h6>{{ c['title'] }}</h6>
+      <p class="small">{{ c['desc'] }}</p>
+
+      {% if c.get('file') %}
+        <a href="{{ url_for('static', filename='uploads/' + c['file']) }}" target="_blank" class="btn btn-sm btn-outline-primary mb-2">View File</a>
+      {% endif %}
+
+      {% if c.get('admin_reply') %}
+        <div class="alert alert-info p-2"><b>Admin Reply:</b> {{ c['admin_reply'] }}</div>
+      {% endif %}
+
+      <span class="badge bg-{{ 'success' if c['status']=='Solved' else 'warning' }}">{{ c['status'] }}</span>
+
+      {% if c['status'] == 'Pending' %}
+        <a href="/delete_complaint/{{ c['_id'] }}" class="btn btn-sm btn-danger mt-2">Delete</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-center text-primary mb-4">Admin Dashboard</h3>
+
+<div class="card shadow mb-4 p-4">
+  <h5>All Complaints</h5>
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in complaints %}
+      <tr>
+        <td>{{ c['email'] }}</td>
+        <td>{{ c['title'] }}</td>
+        <td>{{ c['category'] }}</td>
+        <td>
+          <span class="badge bg-{{ 'success' if c['status']=='Solved' else 'warning' }}">{{ c['status'] }}</span>
+        </td>
+        <td>
+          <a href="/update_status/{{ c['_id'] }}" class="btn btn-sm btn-success">
+            <i class="bi bi-check-lg"></i> Solve
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

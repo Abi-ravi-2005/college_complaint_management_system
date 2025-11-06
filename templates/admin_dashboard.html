@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="text-center text-primary mb-4">Admin Dashboard</h3>
+
+<form method="GET" class="mb-3 text-end">
+  <select name="status" class="form-select w-auto d-inline">
+    <option value="">All</option>
+    <option>Pending</option>
+    <option>In-progress</option>
+    <option>Solved</option>
+  </select>
+  <button class="btn btn-secondary btn-sm">Filter</button>
+</form>
+
+<div class="card shadow mb-4 p-4">
+  <h5>All Complaints <span class="badge bg-secondary">{{ complaints|length }}</span></h5>
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Attachment</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in complaints %}
+      <tr>
+        <td>{{ c['email'] }}</td>
+        <td>{{ c['title'] }}</td>
+        <td>{{ c['category'] }}</td>
+        <td><span class="badge bg-{{ 'success' if c['status']=='Solved' else 'warning' }}">{{ c['status'] }}</span></td>
+        <td>
+          {% if c.get('file') %}
+            <a href="{{ url_for('static', filename='uploads/' + c['file']) }}" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>
+          {% if c['status'] != 'Solved' %}
+            <a href="/update_status/{{ c['_id'] }}" class="btn btn-sm btn-success">Reply / Solve</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="text-end">
+  <a href="/admin_stats" class="btn btn-primary">View Statistics</a>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+/* ---------- Body & Fonts ---------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Container ---------- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: #004080;
+    color: white;
+    padding: 15px;
+}
+
+.navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar .nav-link {
+    color: white;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: #ffc107;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ---------- Forms ---------- */
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #004080;
+    box-shadow: 0 0 5px rgba(0,64,128,0.3);
+}
+
+button {
+    background-color: #004080;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #0066cc;
+    transform: translateY(-2px);
+}
+
+/* ---------- Headers ---------- */
+h2, h3, h4, h5 {
+    color: #004080;
+    font-weight: 600;
+}
+
+/* ---------- Badges for Status ---------- */
+.status, .badge {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.status.pending, .badge-warning {
+    background-color: #ffc107;
+    color: #fff;
+}
+
+.status.in-progress, .badge-info {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.status.solved, .badge-success {
+    background-color: #28a745;
+    color: #fff;
+}
+
+/* ---------- Table ---------- */
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.table th {
+    background-color: #004080;
+    color: white;
+    font-weight: 600;
+}
+
+.table td, .table th {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+/* ---------- Complaint Cards Grid ---------- */
+.row-cols-1 .card, .row-cols-md-3 .card {
+    min-height: 180px;
+}
+
+/* ---------- Footer (Optional) ---------- */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #004080;
+    color: white;
+    margin-top: 50px;
+}
+
+/* ---------- Misc ---------- */
+.text-primary {
+    color: #004080 !important;
+}
+
+.shadow {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}

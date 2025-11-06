@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow p-4">
+      <h4 class="text-primary mb-3">Admin Reply</h4>
+
+      <p><strong>Student:</strong> {{ complaint['email'] }}</p>
+      <p><strong>Title:</strong> {{ complaint['title'] }}</p>
+      <p><strong>Description:</strong> {{ complaint['desc'] }}</p>
+      <p><strong>Current Status:</strong> 
+        <span class="badge bg-{{ 'success' if complaint['status']=='Solved' else 'warning' }}">{{ complaint['status'] }}</span>
+      </p>
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Enter Reply / Remark</label>
+          <textarea name="reply" class="form-control" rows="3" placeholder="Type your reply..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Submit & Update Status</button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="/admin_dashboard" class="btn btn-outline-secondary btn-sm">Back</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
